@@ -35,6 +35,29 @@
     });
   }
 
+  // "Melting soon" rule (studio's call): every category shows exactly one
+  // placeholder card, and "All" shows at least two. New filter chips get
+  // their placeholder automatically; extras with data-cat="soon" show only in All.
+  const soonTemplate = document.querySelector(".card--soon");
+  if (soonTemplate && document.querySelector("[data-filter]")) {
+    const tilts = ["-6deg;--x:-4%;--y:2%", "3.5deg;--x:5%;--y:-3%", "-2deg;--x:-2%;--y:6%", "5deg;--x:2%;--y:0%", "-4deg;--x:-5%;--y:3%"];
+    const soonCards = () => [...document.querySelectorAll(".card--soon")];
+    const addSoon = (cat) => {
+      const card = soonTemplate.cloneNode(true);
+      card.dataset.cat = cat;
+      const tape = card.querySelector(".tape");
+      if (tape) tape.setAttribute("style", "--tilt:" + tilts[soonCards().length % tilts.length]);
+      soonCards().at(-1).after(card);
+    };
+    const cats = [...document.querySelectorAll("[data-filter]")].map((c) => c.dataset.filter).filter((c) => c !== "all");
+    cats.forEach((cat) => {
+      const mine = soonCards().filter((c) => c.dataset.cat.split(" ").includes(cat));
+      if (mine.length === 0) addSoon(cat);
+      mine.slice(1).forEach((c) => (c.dataset.cat = "soon"));
+    });
+    while (soonCards().length < 2) addSoon("soon");
+  }
+
   // Shop filters (cards carry data-cat="home desk ...")
   document.querySelectorAll("[data-filter]").forEach((chip) => {
     chip.addEventListener("click", () => {
