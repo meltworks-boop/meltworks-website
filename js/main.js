@@ -1,6 +1,9 @@
 // Meltworks.studio — small, dependency-free interactions
 (() => {
   const header = document.querySelector(".site-header");
+  // Keep the sale ticker pinned right under the sticky header, whatever its height
+  const setHeaderH = () => header && document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  setHeaderH(); window.addEventListener("resize", setHeaderH);
   const onScroll = () => header && header.classList.toggle("is-scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();

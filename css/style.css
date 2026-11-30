@@ -526,3 +526,10 @@ p { margin: 0; }
   background-size: 400px 400px, 100px 100px, 100px 100px, 20px 20px, 20px 20px;
   background-position: -1px -1px;
 }
+
+/* ---------- Launch sale ticker (product pages, user's call 2026-11-30) ---------- */
+.ticker { overflow: hidden; background: var(--accent); color: var(--on-accent); padding-block: 10px; position: sticky; top: var(--header-h, 73px); z-index: 49; }
+.ticker-track { display: flex; gap: 36px; width: max-content; animation: scroll 30s linear infinite; }
+.ticker-track span { font-size: 13px; font-weight: 500; letter-spacing: var(--track-wide); text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; gap: 36px; }
+.ticker-track span::after { content: ""; width: 24px; height: 11px; background: currentColor; -webkit-mask: url(../assets/logo-mark.svg) center / contain no-repeat; mask: url(../assets/logo-mark.svg) center / contain no-repeat; }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
