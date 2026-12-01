@@ -84,9 +84,9 @@
   });
 
   // Colour swatches on product page
-  document.querySelectorAll(".swatch").forEach((s) => {
+  document.querySelectorAll(".pdp-info .swatch").forEach((s) => {
     s.addEventListener("click", () => {
-      document.querySelectorAll(".swatch").forEach((x) => x.classList.toggle("is-active", x === s));
+      document.querySelectorAll(".pdp-info .swatch").forEach((x) => x.classList.toggle("is-active", x === s));
       const out = document.querySelector("[data-swatch-name]");
       if (out) out.textContent = s.getAttribute("aria-label");
     });
@@ -129,6 +129,21 @@
       }
     });
   });
+
+  // Header "Order" link: item count from the cart (js/order.js keeps it in localStorage)
+  const navCount = document.querySelector("[data-nav-count]");
+  const syncCount = () => {
+    if (!navCount) return;
+    let n = 0;
+    try { n = (JSON.parse(localStorage.getItem("mw-cart")) || []).reduce((s, l) => s + (l.qty || 0), 0); } catch (e) {}
+    navCount.textContent = n;
+    navCount.hidden = !n;
+    navCount.parentElement.setAttribute("aria-label", n ? `Order, ${n} item${n > 1 ? "s" : ""}` : "Order");
+  };
+  syncCount();
+  window.addEventListener("storage", syncCount);
+  window.addEventListener("pageshow", syncCount);
+  window.addEventListener("mw-cart", syncCount);
 
   // Footer year
   const y = document.querySelector("[data-year]");
