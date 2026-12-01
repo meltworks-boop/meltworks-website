@@ -620,3 +620,7 @@ p { margin: 0; }
 /* Header "Order" link: shows how many items are waiting in the cart */
 .nav-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: var(--r-pill); background: var(--ink); color: var(--on-ink); font-size: 11px; font-weight: 600; line-height: 1; vertical-align: 2px; }
 .nav-count[hidden] { display: none; }
+
+/* Order page: "limited edition" tag beside edition pieces (blue marker ink, like the stamp) */
+.ed-tag { display: inline-block; margin-left: 8px; font-family: var(--hand); font-weight: 400; font-size: 15px; line-height: 1; color: var(--sticker-ink); background: var(--sticker-paper); border: 1.5px solid var(--sticker-ink); border-radius: var(--r-pill); padding: 3px 9px 2px; transform: rotate(-2deg); white-space: nowrap; vertical-align: 1px; }
+.more-tile .ed-tag { margin: 2px auto 0; font-size: 12px; padding: 2px 7px 1px; justify-self: center; }

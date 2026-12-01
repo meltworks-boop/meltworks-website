@@ -8,15 +8,15 @@
       colours: [["Blue, black stand", "linear-gradient(135deg,#1f5ae0 50%,#111 50%)"]] },
     { id: "coral-edge", name: "Coral Edge", price: 1499, img: "assets/products/coral-edge/coral-edge-01.jpg",
       colours: [["Ivory shade, red base", "linear-gradient(135deg,#f3ead8 50%,#c8102e 50%)"], ["Ivory shade, yellow base", "linear-gradient(135deg,#f3ead8 50%,#f2c230 50%)"], ["Ivory shade, black base", "linear-gradient(135deg,#f3ead8 50%,#111 50%)"], ["Ivory shade, green base", "linear-gradient(135deg,#f3ead8 50%,#2f7d4f 50%)"]] },
-    { id: "davara-tumbler", name: "Davara+Tumbler", price: 1099, img: "assets/products/davara-tumbler/davara-tumbler-01.webp",
+    { id: "davara-tumbler", name: "Davara+Tumbler", price: 1099, edition: 25, img: "assets/products/davara-tumbler/davara-tumbler-01.webp",
       colours: [["Mustard", "#e3a21a"], ["Red", "#c8102e"], ["Blue", "#1f5ae0"], ["Green", "#2f7d4f"], ["Brass", "linear-gradient(135deg,#e2cf8a,#a8892f)"], ["Black", "#111"]] },
     { id: "coral-cave", name: "Coral Cave", price: 799, img: "assets/products/coral-cave/coral-cave-01.jpg",
       colours: [["Ember orange", "#e4572e"]] },
-    { id: "goli-soda", name: "Goli-Soda", price: 1999, img: "assets/products/goli-soda/goli-soda-01.jpg",
+    { id: "goli-soda", name: "Goli-Soda", price: 1999, edition: 25, img: "assets/products/goli-soda/goli-soda-01.jpg",
       colours: [["Transparent", "linear-gradient(135deg,#ffffff 0%,#eef2f3 45%,#cfd9dc 100%)"]] },
     { id: "tuck", name: "Tuck", price: 1199, img: "assets/products/tuck/tuck-01.jpg",
       colours: [["Red", "#c8102e"], ["Yellow", "#f5d20a"], ["Green", "#2f7d4f"], ["Blue", "#1f5ae0"], ["Teal", "#2ccfd3"], ["Orange", "#f26a1b"], ["Gold", "linear-gradient(135deg,#f1dc8f,#b8922e)"], ["White", "#f7f6f2"], ["Black", "#111"]] },
-    { id: "tipsy", name: "Tipsy", price: 1299, img: "assets/products/tipsy/tipsy-01.jpg", unit: "set",
+    { id: "tipsy", name: "Tipsy", price: 1299, edition: 10, img: "assets/products/tipsy/tipsy-01.jpg", unit: "set",
       colours: [["Black Matte", "#1c1c1e"], ["Black Glossy", "linear-gradient(135deg,#4a4a4f 0%,#0b0b0c 45%,#000 100%)"], ["Blue Translucent", "linear-gradient(135deg,rgba(120,170,255,.55) 0%,rgba(31,90,224,.75) 60%,rgba(20,60,170,.9) 100%)"], ["Red", "#c8102e"]] },
   ];
   const MAX_QTY = 10;
@@ -42,6 +42,9 @@
     if (hit) hit.qty = Math.min(MAX_QTY, hit.qty + qty); else cart.push({ id, colour, qty });
     save();
   };
+  // Edition pieces carry a "limited edition" tag beside their name in the cart
+  const edTag = (p) => (p.edition ? el("span", { class: "ed-tag", text: "limited edition" }) : null);
+  const edText = (p) => (p.edition ? ` (limited edition, 1/${p.edition})` : "");
   const total = () => cart.reduce((s, l) => s + byId[l.id].price * l.qty, 0);
 
   /* ---------- Product page: "Order" button ---------- */
@@ -91,7 +94,7 @@
       list.append(el("li", { class: "cart-line" },
         el("img", { src: p.img, alt: "" }),
         el("div", { class: "cart-line-info" },
-          el("div", { class: "cart-line-head" }, el("b", { text: p.name }), el("span", { class: "pick-colour", text: l.colour })),
+          el("div", { class: "cart-line-head" }, el("b", {}, p.name, edTag(p)), el("span", { class: "pick-colour", text: l.colour })),
           p.colours.length > 1 ? sw : null),
         el("div", { class: "stepper" }, dec, el("span", { "aria-live": "polite", text: l.qty }), inc),
         el("span", { class: "order-line-price", text: rupees(p.price * l.qty) }),
@@ -106,7 +109,8 @@
   CATALOG.forEach((p) => {
     const b = el("button", { type: "button", class: "more-tile", "aria-label": `Add ${p.name}` },
       el("img", { src: p.img, alt: "", loading: "lazy" }),
-      el("span", { text: p.name }));
+      el("span", { text: p.name }),
+      edTag(p));
     b.addEventListener("click", () => { add(p.id, p.colours[0][0]); render(); });
     more.append(b);
   });
@@ -124,7 +128,7 @@
     if (!cart.length) { say("Add at least one object first."); return; }
     if (form.action.includes("REPLACE_WITH_FORM_ID")) { say("Ordering isn't connected yet. Please email hello@meltworks.co.in for now."); return; }
     const data = new FormData(form);
-    data.set("order", cart.map((l, i) => `${i + 1}. ${byId[l.id].name} — ${l.colour} × ${l.qty} = ${rupees(byId[l.id].price * l.qty)}`).join("\n"));
+    data.set("order", cart.map((l, i) => `${i + 1}. ${byId[l.id].name}${edText(byId[l.id])} — ${l.colour} × ${l.qty} = ${rupees(byId[l.id].price * l.qty)}`).join("\n"));
     data.set("subtotal", rupees(total()));
     data.set("shipping", "To be added when confirming");
     data.set("_subject", `New order · ${rupees(total())} + shipping`);
@@ -138,7 +142,7 @@
       form.reset(); cart = []; save(); render();
       status.replaceChildren(el("div", { class: "order-receipt" },
         el("b", { text: "Thank you, your order is in." }),
-        el("ul", {}, ...placed.map((l) => el("li", {}, el("span", { text: `${l.name} · ${l.colour} × ${l.qty}` }), el("span", { text: rupees(l.line) })))),
+        el("ul", {}, ...placed.map((l) => el("li", {}, el("span", {}, l.name, edTag(byId[l.id]), ` · ${l.colour} × ${l.qty}`), el("span", { text: rupees(l.line) })))),
         el("ul", {}, el("li", {}, el("b", { text: "Subtotal" }), el("b", { text: rupees(placedTotal) }))),
         el("small", { text: "We'll email you within a day with the total including shipping, and payment details. You may want to take a screenshot of this for your records." })));
       status.hidden = false;
