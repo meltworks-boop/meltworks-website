@@ -16,7 +16,7 @@
       colours: [["Transparent", "linear-gradient(135deg,#ffffff 0%,#eef2f3 45%,#cfd9dc 100%)"]] },
     { id: "tuck", name: "Tuck", price: 999, img: "assets/products/tuck/tuck-01.jpg",
       colours: [["Red", "#c8102e"], ["Yellow", "#f5d20a"], ["Green", "#2f7d4f"], ["Blue", "#1f5ae0"], ["Teal", "#2ccfd3"], ["Orange", "#f26a1b"], ["Gold", "linear-gradient(135deg,#f1dc8f,#b8922e)"], ["White", "#f7f6f2"], ["Black", "#111"]] },
-    { id: "tipsy", name: "Tipsy", price: 1299, edition: 10, img: "assets/products/tipsy/tipsy-01.jpg", unit: "set",
+    { id: "tipsy", name: "Tipsy", price: 1099, edition: 10, img: "assets/products/tipsy/tipsy-01.jpg", unit: "set",
       colours: [["Black Matte", "#1c1c1e"], ["Black Glossy", "linear-gradient(135deg,#4a4a4f 0%,#0b0b0c 45%,#000 100%)"], ["Blue Translucent", "linear-gradient(135deg,rgba(120,170,255,.55) 0%,rgba(31,90,224,.75) 60%,rgba(20,60,170,.9) 100%)"], ["Red", "#c8102e"]] },
   ];
   const MAX_QTY = 10;
