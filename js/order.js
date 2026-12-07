@@ -10,7 +10,7 @@
       colours: [["Ivory shade, red base", "linear-gradient(135deg,#f3ead8 50%,#c8102e 50%)"], ["Ivory shade, yellow base", "linear-gradient(135deg,#f3ead8 50%,#f2c230 50%)"], ["Ivory shade, black base", "linear-gradient(135deg,#f3ead8 50%,#111 50%)"], ["Ivory shade, green base", "linear-gradient(135deg,#f3ead8 50%,#2f7d4f 50%)"]] },
     { id: "davara-tumbler", name: "Davara+Tumbler", price: 1299, edition: 25, img: "assets/products/davara-tumbler/davara-tumbler-01.webp",
       colours: [["Mustard", "#e3a21a"], ["Red", "#c8102e"], ["Blue", "#1f5ae0"], ["Green", "#2f7d4f"], ["Brass", "linear-gradient(135deg,#e2cf8a,#a8892f)"], ["Black", "#111"]] },
-    { id: "coral-cave", name: "Coral Cave", price: 799, img: "assets/products/coral-cave/coral-cave-01.jpg",
+    { id: "coral-cave", name: "Coral Cave", price: 1299, img: "assets/products/coral-cave/coral-cave-01.jpg",
       colours: [["Ember orange", "#e4572e"]] },
     { id: "goli-soda", name: "Goli-Soda", price: 1999, edition: 25, img: "assets/products/goli-soda/goli-soda-01.jpg",
       colours: [["Transparent", "linear-gradient(135deg,#ffffff 0%,#eef2f3 45%,#cfd9dc 100%)"]] },
