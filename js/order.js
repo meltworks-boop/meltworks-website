@@ -6,7 +6,7 @@
   const CATALOG = [
     { id: "wave", name: "Wave", price: 699, img: "assets/products/wave/wave-01.jpg",
       colours: [["Blue, black stand", "linear-gradient(135deg,#1f5ae0 50%,#111 50%)"]] },
-    { id: "coral-edge", name: "Coral Edge", price: 1499, img: "assets/products/coral-edge/coral-edge-01.jpg",
+    { id: "coral-edge", name: "Reef", price: 1499, img: "assets/products/coral-edge/coral-edge-01.jpg",
       colours: [["Ivory shade, red base", "linear-gradient(135deg,#f3ead8 50%,#c8102e 50%)"], ["Ivory shade, yellow base", "linear-gradient(135deg,#f3ead8 50%,#f2c230 50%)"], ["Ivory shade, black base", "linear-gradient(135deg,#f3ead8 50%,#111 50%)"], ["Ivory shade, green base", "linear-gradient(135deg,#f3ead8 50%,#2f7d4f 50%)"]] },
     { id: "davara-tumbler", name: "Davara+Tumbler", price: 1299, edition: 25, img: "assets/products/davara-tumbler/davara-tumbler-01.webp",
       colours: [["Mustard", "#e3a21a"], ["Red", "#c8102e"], ["Blue", "#1f5ae0"], ["Green", "#2f7d4f"], ["Brass", "linear-gradient(135deg,#e2cf8a,#a8892f)"], ["Black", "#111"]] },
