@@ -18,6 +18,8 @@
       colours: [["Red", "#c8102e"], ["Yellow", "#f5d20a"], ["Green", "#2f7d4f"], ["Blue", "#1f5ae0"], ["Teal", "#2ccfd3"], ["Orange", "#f26a1b"], ["Gold", "linear-gradient(135deg,#f1dc8f,#b8922e)"], ["White", "#f7f6f2"], ["Black", "#111"]] },
     { id: "tipsy", name: "Tipsy", price: 1099, edition: 10, img: "assets/products/tipsy/tipsy-01.jpg", unit: "set",
       colours: [["Black Matte", "#1c1c1e"], ["Black Glossy", "linear-gradient(135deg,#4a4a4f 0%,#0b0b0c 45%,#000 100%)"], ["Blue Translucent", "linear-gradient(135deg,rgba(120,170,255,.55) 0%,rgba(31,90,224,.75) 60%,rgba(20,60,170,.9) 100%)"], ["Red", "#c8102e"]] },
+    { id: "jamakkalam-coaster", name: "Jamakkalam Coaster", price: 799, img: "assets/products/jamakkalam-coaster/jamakkalam-coaster-01.jpg", unit: "set",
+      colours: [["Mixed set", "linear-gradient(90deg,#f5c518 25%,#1f5ae0 25% 50%,#9b1b30 50% 75%,#2f9e4f 75%)"]] },
   ];
   const MAX_QTY = 10;
   const KEY = "mw-cart";
