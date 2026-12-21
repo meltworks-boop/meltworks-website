@@ -361,6 +361,9 @@ p { margin: 0; }
 }
 .chip:hover { border-color: var(--ink); }
 .chip.is-active { background: var(--studio); color: var(--ink); border-color: var(--ink); }
+.chip--custom { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.chip--custom:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.chip--custom.is-active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); }
 
 /* ---------- Product detail ---------- */
 .pdp { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); padding-block: 40px var(--section); }
