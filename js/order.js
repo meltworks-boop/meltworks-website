@@ -20,6 +20,8 @@
       colours: [["Black Matte", "#1c1c1e"], ["Black Glossy", "linear-gradient(135deg,#4a4a4f 0%,#0b0b0c 45%,#000 100%)"], ["Blue Translucent", "linear-gradient(135deg,rgba(120,170,255,.55) 0%,rgba(31,90,224,.75) 60%,rgba(20,60,170,.9) 100%)"], ["Red", "#c8102e"]] },
     { id: "jamakkalam-coaster", name: "Jamakkalam Coaster", price: 799, img: "assets/products/jamakkalam-coaster/jamakkalam-coaster-01.jpg", unit: "set",
       colours: [["Mixed set", "linear-gradient(90deg,#f5c518 25%,#1f5ae0 25% 50%,#9b1b30 50% 75%,#2f9e4f 75%)"]] },
+    { id: "postal-bank", name: "Postal Bank", price: 1299, img: "assets/products/postal-bank/postal-bank-01.jpg",
+      colours: [["Postal Red", "#d8151f"]] },
   ];
   const MAX_QTY = 10;
   const KEY = "mw-cart";
