@@ -45,12 +45,13 @@
   if (soonTemplate && document.querySelector("[data-filter]")) {
     const tilts = ["-6deg;--x:-4%;--y:2%", "3.5deg;--x:5%;--y:-3%", "-2deg;--x:-2%;--y:6%", "5deg;--x:2%;--y:0%", "-4deg;--x:-5%;--y:3%"];
     const soonCards = () => [...document.querySelectorAll(".card--soon")];
+    const shelf = () => soonCards().filter((c) => !c.closest("[data-solo]"));
     const addSoon = (cat) => {
       const card = soonTemplate.cloneNode(true);
       card.dataset.cat = cat;
       const tape = card.querySelector(".tape");
       if (tape) tape.setAttribute("style", "--tilt:" + tilts[soonCards().length % tilts.length]);
-      soonCards().at(-1).after(card);
+      shelf().at(-1).after(card);
     };
     const cats = [...document.querySelectorAll("[data-filter]")].map((c) => c.dataset.filter).filter((c) => c !== "all");
     cats.forEach((cat) => {
@@ -58,19 +59,50 @@
       if (mine.length === 0) addSoon(cat);
       mine.slice(1).forEach((c) => (c.dataset.cat = "soon"));
     });
-    while (soonCards().length < 2) addSoon("soon");
+    while (shelf().length < 2) addSoon("soon");
   }
 
-  // Shop filters (cards carry data-cat="home desk ...")
+  // Shop filters (cards carry data-cat="home desk ..."). data-solo blocks, like the
+  // custom orders gallery, show only under their own chip and never under All.
   document.querySelectorAll("[data-filter]").forEach((chip) => {
     chip.addEventListener("click", () => {
       const cat = chip.dataset.filter;
       document.querySelectorAll("[data-filter]").forEach((c) => c.classList.toggle("is-active", c === chip));
+      // The grid knows its category, so CSS can restyle it (Nostalgia = polaroids).
+      document.querySelectorAll(".grid").forEach((g) => (g.dataset.view = cat));
       document.querySelectorAll("[data-cat]").forEach((card) => {
-        card.hidden = cat !== "all" && !card.dataset.cat.split(" ").includes(cat);
+        card.hidden = cat === "all" ? "solo" in card.dataset : !card.dataset.cat.split(" ").includes(cat);
       });
     });
   });
+
+  // Custom orders gallery: tap a photo to see it full size
+  const shots = [...document.querySelectorAll(".shot")];
+  if (shots.length && window.HTMLDialogElement) {
+    const box = document.createElement("dialog");
+    box.className = "lightbox";
+    box.setAttribute("aria-label", "Custom order photo");
+    box.innerHTML = '<img alt=""><button type="button" data-go="-1" aria-label="Previous photo">‹</button><button type="button" data-go="1" aria-label="Next photo">›</button><button type="button" data-close aria-label="Close">×</button>';
+    document.body.append(box);
+    const big = box.querySelector("img");
+    let at = 0;
+    const show = (i) => {
+      at = (i + shots.length) % shots.length;
+      const img = shots[at].querySelector("img");
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+    };
+    box.classList.toggle("is-single", shots.length < 2);
+    shots.forEach((b, i) => b.addEventListener("click", () => { show(i); box.showModal(); }));
+    box.addEventListener("click", (e) => {
+      const go = e.target.dataset.go;
+      if (go) show(at + Number(go)); else if (e.target !== big) box.close();
+    });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(at - 1);
+      if (e.key === "ArrowRight") show(at + 1);
+    });
+  }
 
   // Product gallery: thumbnails swap the main photo
   const galleryMain = document.querySelector("[data-gallery-main]");
