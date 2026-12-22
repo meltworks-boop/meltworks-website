@@ -635,6 +635,13 @@ p { margin: 0; }
 .grid[hidden] { display: none; }
 .card--custom:hover .card-media { border-radius: var(--r-md); }
 .card--custom:hover .card-media img { transform: none; }
+.card--getyours .card-media,
+.card--getyours:hover .card-media { background: var(--accent); color: var(--on-accent); border-radius: var(--r-md); }
+.getyours { display: flex; flex-direction: column; justify-content: center; gap: 14px; height: 100%; padding: clamp(24px, 3vw, 40px); }
+.getyours h3 { font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; font-weight: 600; letter-spacing: -.01em; }
+.getyours p { opacity: .85; font-size: 15px; max-width: 26ch; }
+.getyours .btn { align-self: flex-start; margin-top: 8px; background: var(--on-accent); color: var(--accent); border-color: var(--on-accent); }
+.getyours .btn:hover { background: #fff; color: var(--accent-deep); border-color: #fff; }
 .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(18, 18, 17, .94); }
 .lightbox[open] { display: grid; place-items: center; }
 .lightbox img { max-width: min(92vw, 1100px); max-height: 86dvh; border-radius: var(--r-sm); }
