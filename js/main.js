@@ -62,7 +62,7 @@
     while (shelf().length < 2) addSoon("soon");
   }
 
-  // Shop filters (cards carry data-cat="home light ..."). data-solo blocks, like the
+  // Shop filters (cards carry data-cat="desk light ..."). data-solo blocks, like the
   // custom orders gallery, show only under their own chip and never under All.
   document.querySelectorAll("[data-filter]").forEach((chip) => {
     chip.addEventListener("click", () => {

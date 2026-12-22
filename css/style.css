@@ -631,15 +631,10 @@ p { margin: 0; }
 .ed-tag { display: inline-block; margin-left: 8px; font-family: var(--hand); font-weight: 400; font-size: 15px; line-height: 1; color: var(--sticker-ink); background: var(--sticker-paper); border: 1.5px solid var(--sticker-ink); border-radius: var(--r-pill); padding: 3px 9px 2px; transform: rotate(-2deg); white-space: nowrap; vertical-align: 1px; }
 .more-tile .ed-tag { margin: 2px auto 0; font-size: 12px; padding: 2px 7px 1px; justify-self: center; }
 
-/* Shop, Custom chip: photo gallery of custom orders, photos keep their own shape */
-.shots { columns: 3; column-gap: clamp(16px, 2.4vw, 28px); }
-.shots[hidden] { display: none; }
-.shots > * { break-inside: avoid; margin-bottom: clamp(16px, 2.4vw, 28px); }
-.shot { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden; background: var(--studio); cursor: zoom-in; }
-.shot img { width: 100%; height: auto; transition: transform .8s var(--ease); }
-.shot:hover img { transform: scale(1.03); }
-@media (max-width: 960px) { .shots { columns: 2; } }
-@media (max-width: 560px) { .shots .tape { font-size: 20px; padding: 8px 16px 6px; -webkit-text-stroke-width: .6px; } }
+/* Shop, Custom chip: custom orders as plain cards. Not links, so no hover zoom. */
+.grid[hidden] { display: none; }
+.card--custom:hover .card-media { border-radius: var(--r-md); }
+.card--custom:hover .card-media img { transform: none; }
 .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(18, 18, 17, .94); }
 .lightbox[open] { display: grid; place-items: center; }
 .lightbox img { max-width: min(92vw, 1100px); max-height: 86dvh; border-radius: var(--r-sm); }
